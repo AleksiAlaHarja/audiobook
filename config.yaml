@@ -1,0 +1,25 @@
+sync_interval_seconds: 1
+media_dir: "media"
+fallback_title: "Insert card"
+
+keys:
+  play: "PageUp"
+  stop: "ArrowUp"
+  rewind: "Home"
+  fast_forward: "+"
+  volume_up: "ArrowRight"
+  volume_down: "PageDown"
+  prev_chapter: "ArrowLeft"
+  next_chapter: "End"
+  card_switch: "F4"
+
+media_priority:
+  - mp3
+  - m4b
+  - m4a
+  - ogg
+  - flac
+  - wav
+  - mp4
+  - webm
+  - mkv
