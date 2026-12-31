@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  background: #111;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Vasen reuna: 30 % leveydestä, aina näkyvä sisällysluettelo */
+#chapter-list {
+  width: 30%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-right: 3px solid #2b2b2b;
+  padding: 12px;
+  background: #161616;
+  flex-shrink: 0;
+}
+
+.chapter-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: #1f1f1f;
+  color: #bbb;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  pointer-events: none;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.chapter-item.active {
+  background: #1f5f3a;
+  color: #fff;
+  font-weight: bold;
+  border-left: 8px solid #2ecc71;
+}
+
+.sub-chapter-item {
+  padding: 12px 14px 12px 36px;
+  margin-top: -4px;
+  margin-bottom: 8px;
+  font-size: 1.35rem;
+  background: #1a1a1a;
+  border-left: 4px solid #333;
+}
+
+.sub-chapter-item.active {
+  background: #1f5f3a;
+  color: #fff;
+  font-weight: bold;
+  border-left: 8px solid #2ecc71;
+}
+
+.chapter-title {
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.chapter-time {
+  font-variant-numeric: tabular-nums;
+  margin-left: 12px;
+  font-size: 1.35rem;
+  color: #ccc;
+  flex-shrink: 0;
+}
+
+/* Oikea reuna: 70 % leveydestä, vertikaalisesti keskitetty pääruutu */
+.main-panel {
+  width: 70%;
+  height: 100vh;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+#title {
+  font-size: 3.8rem;
+  font-weight: bold;
+  margin: 0 0 18px 0;
+  line-height: 1.15;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+#meta {
+  font-size: 1.9rem;
+  color: #aaa;
+  margin: 0 0 28px 0;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.meta-row {
+  margin-bottom: 4px;
+}
+
+#time {
+  font-size: 3.4rem;
+  color: #ddd;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#progress-container {
+  width: 85%;
+  max-width: 720px;
+  height: 22px;
+  background: #444;
+  border-radius: 11px;
+  margin: 22px 0 8px 0;
+  overflow: hidden;
+  border: 2px solid #666;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #2ecc71;
+  border-radius: 9px;
+  transition: width 0.08s linear;
+}
+
+#progress-bar.snap-ease {
+  transition: width 0.2s ease-out;
+}
+
+#volume {
+  font-size: 2.8rem;
+  color: #ccc;
+  margin-top: 28px;
+  font-variant-numeric: tabular-nums;
+}
