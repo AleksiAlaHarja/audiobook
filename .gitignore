@@ -1,0 +1,30 @@
+# Media files: do not push audiobooks or videos to GitHub,
+# but keep the media folder via .gitkeep
+media/*
+!media/.gitkeep
+
+# Old mp3 folder as a precaution, if it still exists
+mp3/*
+!mp3/.gitkeep
+
+# Media file extensions (safeguard in case files are left in the root)
+*.mp3
+*.m4b
+*.m4a
+*.ogg
+*.flac
+*.wav
+*.mp4
+*.webm
+*.mkv
+
+# Local/auto-generated files
+manifest.json
+*.tmp
+*.zip
+
+# OS and editor hidden files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
