@@ -1,0 +1,19 @@
+# Prevent directory listing in the browser
+Options -Indexes
+
+# Allow CORS requests (needed e.g. for HEAD and GET calls)
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+    Header set Access-Control-Allow-Headers "Origin, X-Requested-With, Content-Type, Accept"
+    Header set Access-Control-Expose-Headers "ETag, Last-Modified"
+</IfModule>
+
+# Prevent the browser from caching the app and settings (offline copy is handled separately)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|json|yaml|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+</IfModule>
